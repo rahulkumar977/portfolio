@@ -44,7 +44,10 @@ function App() {
         <div className="max-w-sreen-2xl mx-auto px-6 md:px-16 relative z-10">
 
           <Banner />
+        
+        </div>
           <About />
+        <div className="max-w-sreen-2xl mx-auto px-6 md:px-16 relative z-10">
           <Features popUp={popUp} setPopUp={setPopUp} />
           <Project
             setDetails={setDetails}

@@ -24,7 +24,7 @@ export default function About() {
 
         {/* Outer Asymmetric Gradient Border */}
         <div
-          className="relative p-[1.5px] rounded-tr-[68px] md:rounded-tr-[98px] rounded-bl-[68px] md:rounded-bl-[98px] transition-all duration-500"
+          className="relative p-[1.5px] md:rounded-tr-[98px] rounded-none md:rounded-bl-[98px] transition-all duration-500"
            
         >
           {/* Inner Shaped Content Box */}
@@ -40,14 +40,14 @@ export default function About() {
 
               {/* Status Badge with dynamic theme color */}
               <div
-                className="flex items-center gap-2 px-3 py-1 rounded-full text-xs border text-green-500 border-green-500/60 transition-colors duration-300"
+                className="flex hidden md:flex items-center gap-2 px-3 py-1 rounded-full text-xs border text-green-500 border-green-500/60 transition-colors duration-300"
                 
               >
                 <span
                   className="w-2 h-2 rounded-full animate-pulse bg-green-500 "
                   
                 />
-                <span className="font-titleFont">Available for Opportunities</span>
+                <span className=" font-titleFont">Available for Opportunities</span>
               </div>
             </div>
 
