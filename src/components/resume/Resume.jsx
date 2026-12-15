@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import Title from "../layouts/Title";
 import Education from "./Education";
 import Achievement from "./Achievement";
@@ -17,6 +17,35 @@ const tabs = [
 const Resume = () => {
   const [activeTab, setActiveTab] = useState("education");
   const [isHovered, setIsHovered] = useState(false);
+  const [showTopFade, setShowTopFade] = useState(false);
+  const [showBottomFade, setShowBottomFade] = useState(false);
+  const scrollContainerRef = useRef(null);
+
+  const updateScrollFades = useCallback(() => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    const { scrollTop, scrollHeight, clientHeight } = el;
+    setShowTopFade(scrollTop > 6);
+    setShowBottomFade(scrollTop + clientHeight < scrollHeight - 6);
+  }, []);
+
+  // Reset vertical scroll position to top when switching tabs and sync edge fade gradients
+  useEffect(() => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+
+    el.scrollTo({ top: 0, behavior: "smooth" });
+    updateScrollFades();
+
+    const observer = new MutationObserver(updateScrollFades);
+    observer.observe(el, { childList: true, subtree: true });
+    window.addEventListener("resize", updateScrollFades);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", updateScrollFades);
+    };
+  }, [activeTab, updateScrollFades]);
 
   // Auto tab change every 3 seconds; pauses when cursor hovers over the component
   useEffect(() => {
@@ -76,10 +105,24 @@ const Resume = () => {
       </div>
 
       {/* Tab Panels */}
-      <div className="w-full"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      <div
+        className="relative w-full"
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
       >
+        {/* Top Scroll Fade Gradient */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute top-0 left-0 right-2.5 h-12 z-20 bg-gradient-to-b from-[#070b13] via-[#070b13]/80 to-transparent transition-opacity duration-300 ${
+            showTopFade ? "opacity-100" : "opacity-0"
+          }`}
+        />
+
+        <div
+          ref={scrollContainerRef}
+          onScroll={updateScrollFades}
+          className="w-full max-h-[650px] md:max-h-[650px] overflow-y-auto overflow-x-hidden pl-2 pr-3 md:pr-4 py-2 custom-scrollbar"
+        >
         
         <AnimatePresence mode="wait">
           {activeTab === "education" && (
@@ -130,6 +173,15 @@ const Resume = () => {
             </motion.div>
           )}
         </AnimatePresence>
+        </div>
+
+        {/* Bottom Scroll Fade Gradient */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute bottom-0 left-0 right-2.5 h-14 z-20 bg-gradient-to-t from-[#070b13] via-[#070b13]/80 to-transparent transition-opacity duration-300 ${
+            showBottomFade ? "opacity-100" : "opacity-0"
+          }`}
+        />
       </div>
     </section>
   );

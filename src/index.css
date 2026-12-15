@@ -210,6 +210,19 @@
   display: none; /* Chrome, Safari, Opera */
 }
 
+/* Custom Theme-Aligned Scrollbar */
+ 
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+ 
+
+ 
+
+ 
+
 /* Two-Row Infinite Marquee Scrolling */
 @keyframes marqueeLeft {
   0% {
