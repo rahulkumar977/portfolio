@@ -152,18 +152,39 @@ const Banner = () => {
         </div>
       </div>
 
-      <div className="md:w-1/3 lg:hidden xl:flex md:flex-col justify-center  items-end  relative overflow-hidden">
+      <div className="md:w-1/3 lg:hidden xl:flex md:flex-col justify-center items-end relative overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-full bg-designColor opacity-5 rounded-3xl blur-3xl"></div>
         <div className="absolute top-[50%] left-[50%] -translate-y-[50%] -translate-x-[50%] w-[120%] h-[120%] rounded-full bg-designColor opacity-10"></div>
         <div className="absolute top-[47%] left-[53%] -translate-y-[50%] -translate-x-[50%] w-[105%] h-[105%] rounded-full bg-designColor/30 opacity-20"></div>
 
-        <div className="z-10 bg-designColor/10 rounded-full">
+        <div className="relative z-10">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-b from-designColor/15 via-designColor/5 to-transparent"
+          />
           <img
             src={file}
-            alt=""
-            className=" z-40 lg:w-[400px] w-[270px] lg:h-[430px] h-[280px] contrast-200  saturate-50   "
+            alt="Rahul Kumar"
+            className="relative z-10 lg:w-[400px] w-[270px] lg:h-[430px] h-[280px] object-contain object-bottom contrast-200 saturate-50"
+            style={{
+              WebkitMaskImage:
+                "linear-gradient(to bottom, black 72%, transparent 100%)",
+              maskImage:
+                "linear-gradient(to bottom, black 72%, transparent 100%)",
+            }}
+          />
+          {/* Subtle Bottom Accent Mist */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-4 left-1/2 -translate-x-1/2 w-[90%] h-24 z-10 rounded-full bg-designColor/25 blur-2xl"
           />
         </div>
+
+        {/* Bottom Blend Gradient so image emerges smoothly from background */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 lg:h-36 z-20 bg-gradient-to-t from-[#070b13] via-[#070b13]/80 to-transparent"
+        />
         <motion.div
           initial={{ opacity: 0, scale: 0.88 }}
           animate={{ opacity: 1, scale: 1, y: [0, -6, 0] }}

@@ -15,7 +15,9 @@ export default function About() {
 
   return (
     <div className="mt-14 mb-16 text-white relative">
-      <Title title="About me" des="Who Am I" />
+      <div className="px-6 md:px-16">
+        <Title title="About me" des="Who Am I" />
+      </div>
 
       {/* Stylish Shaped Container with 3D Tilt */}
       <CursorScrollEffect className="relative group">
